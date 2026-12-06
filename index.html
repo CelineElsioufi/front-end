@@ -1423,7 +1423,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="email">Email Address</label>
+                        <label for="email">Email Address (optional)</label>
 
                         <input id="email"
                                type="email"
@@ -1469,7 +1469,7 @@
 
                         <div class="error-message"
                              v-if="showError('phone')">
-                            {{ selectedCountry.error }}
+                            Please enter numbers only.
                         </div>
                     </div>
 
@@ -1481,8 +1481,8 @@
                     </button>
 
                     <p class="checkout-hint" v-if="hasErrors">
-                        Enter a valid name, email and phone number
-                        to enable checkout.
+                        Enter a valid name (letters only) and phone
+                        number (numbers only) to enable checkout.
                     </p>
 
                 </form>
@@ -1774,16 +1774,17 @@
                         errors.lastName = true;
                     }
 
+                    // email is optional: it is only checked when something is typed
                     const emailPattern =
                         /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/;
+                    const email = this.customer.email.trim();
 
-                    if (!emailPattern.test(this.customer.email.trim())) {
+                    if (email !== "" && !emailPattern.test(email)) {
                         errors.email = true;
                     }
 
-                    const phone = this.customer.phone.replace(/\D/g, "");
-
-                    if (!this.selectedCountry.pattern.test(phone)) {
+                    // phone: numbers only (at least one digit)
+                    if (!/^\d+$/.test(this.customer.phone)) {
                         errors.phone = true;
                     }
 
